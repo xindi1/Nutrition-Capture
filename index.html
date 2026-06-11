@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101820" />
+  <title>Nutrition Capture</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Voice-first food log</p>
+        <h1>Nutrition Capture</h1>
+      </div>
+      <button id="themeToggle" class="icon-btn" aria-label="Toggle theme">◐</button>
+    </header>
+
+    <section class="today-card">
+      <div>
+        <p class="muted" id="todayLabel">Today</p>
+        <h2 id="todayScore">No score yet</h2>
+      </div>
+      <div class="rings">
+        <span id="breakfastPill" class="pill">Breakfast</span>
+        <span id="lunchPill" class="pill">Lunch</span>
+        <span id="dinnerPill" class="pill">Dinner</span>
+      </div>
+    </section>
+
+    <main>
+      <section class="capture-card">
+        <label for="mealSelect">Meal</label>
+        <select id="mealSelect">
+          <option>Breakfast</option>
+          <option>Lunch</option>
+          <option>Dinner</option>
+          <option>Snack</option>
+          <option>Supplement</option>
+          <option>Other</option>
+        </select>
+
+        <div class="voice-row">
+          <button id="recordBtn" class="primary">🎤 Start Voice Capture</button>
+          <button id="clearBtn" class="secondary">Clear</button>
+        </div>
+        <p id="voiceStatus" class="hint">Voice capture uses your browser’s speech recognition when available. Text entry always works.</p>
+
+        <label for="transcriptInput">Transcript / food note</label>
+        <textarea id="transcriptInput" rows="8" placeholder="Example: For breakfast I had ground beef, coffee with pumpkin, honey, cinnamon, cardamom, cocoa powder, half and half and Himalayan salt. Then salad, zucchini, carrots and oatmeal. Took CoQ10, methylfolate, omega-3 and D3."></textarea>
+
+        <label for="observationInput">Optional observation</label>
+        <textarea id="observationInput" rows="3" placeholder="Example: Very satiating. Good template breakfast."></textarea>
+
+        <button id="saveBtn" class="save">Save Capture</button>
+      </section>
+
+      <section class="preview-card">
+        <div class="section-title">
+          <h2>Parsed Preview</h2>
+          <button id="parseBtn" class="secondary small">Refresh</button>
+        </div>
+        <div id="parsedPreview" class="parsed-grid"></div>
+      </section>
+
+      <section class="entries-card">
+        <div class="section-title">
+          <h2>Entries</h2>
+          <div class="button-group">
+            <button id="exportJsonBtn" class="secondary small">JSON</button>
+            <button id="exportCsvBtn" class="secondary small">CSV</button>
+            <label class="secondary small import-label">Import<input id="importFile" type="file" accept="application/json" hidden /></label>
+          </div>
+        </div>
+        <div id="entriesList"></div>
+      </section>
+
+      <section class="insights-card">
+        <h2>7-Day Pattern Snapshot</h2>
+        <div id="insights"></div>
+      </section>
+    </main>
+  </div>
+
+  <template id="entryTemplate">
+    <article class="entry">
+      <div class="entry-head">
+        <div>
+          <h3 class="entry-title"></h3>
+          <p class="entry-meta"></p>
+        </div>
+        <button class="delete-btn" aria-label="Delete entry">Delete</button>
+      </div>
+      <p class="score-line"></p>
+      <details>
+        <summary>Transcript</summary>
+        <p class="raw"></p>
+      </details>
+      <div class="chips"></div>
+      <p class="observation"></p>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
